@@ -4,13 +4,17 @@ pipeline {
     stages {
         stage('Install Dependencies') {
             steps {
-                bat 'pip install -r requirements.txt'
+                withPythonEnv('Python3') {
+                    bat 'pip install -r requirements.txt'
+                }
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'pytest --junitxml=results.xml'
+                withPythonEnv('Python3') {
+                    bat 'pytest --junitxml=results.xml'
+                }
             }
             post {
                 always {
@@ -27,4 +31,3 @@ pipeline {
         }
     }
 }
-
